@@ -23,10 +23,13 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: '22'
+          package-manager-cache: false
+      - name: Test reporting-table publishing
+        run: node --test tests/civicsignal-publish.test.mjs
       - name: Validate source and generate reporting tables
         run: node projects/civicsignal-311/pipeline.mjs
       - name: Publish reporting tables
@@ -37,8 +40,9 @@ jobs:
           data_worktree="$RUNNER_TEMP/civic-data"
           git worktree add --detach "$data_worktree"
           if git ls-remote --exit-code --heads origin "$branch" > /dev/null; then
-            git fetch origin "$branch"
-            git -C "$data_worktree" switch -c "$branch" FETCH_HEAD
+            # Named refs are shared across worktrees; FETCH_HEAD is not.
+            git fetch --no-tags origin "refs/heads/$branch:refs/remotes/origin/$branch"
+            git -C "$data_worktree" switch -c "$branch" "refs/remotes/origin/$branch"
           else
             git -C "$data_worktree" switch --orphan "$branch"
           fi
