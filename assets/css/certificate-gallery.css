@@ -1,0 +1,139 @@
+.archive-callout {
+  align-items: center;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+  justify-content: space-between;
+  margin-top: 2rem;
+  padding: clamp(1.25rem, 3vw, 2.25rem);
+  scroll-margin-top: 2rem;
+}
+
+.archive-callout h3 {
+  font-size: clamp(1.65rem, 3vw, 2.4rem);
+  font-weight: 500;
+}
+
+.archive-callout p {
+  color: var(--muted);
+  margin-top: .45rem;
+}
+
+.archive-hero {
+  background: var(--night);
+  color: var(--white);
+  padding-block: clamp(2.5rem, 7vw, 5.5rem);
+}
+
+.archive-hero h1 {
+  font-size: clamp(2.85rem, 7vw, 5.8rem);
+  font-weight: 400;
+  letter-spacing: -.055em;
+  margin-block: .8rem 1rem;
+}
+
+.archive-hero p {
+  color: #e0d6e9;
+  max-width: 42rem;
+}
+
+.archive-back,
+.archive-jump a {
+  color: #eee2fc;
+  font-weight: 600;
+}
+
+.archive-jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .6rem;
+  margin-top: 1.45rem;
+}
+
+.archive-jump a {
+  border: 1px solid #897593;
+  border-radius: 2rem;
+  padding: .3rem .85rem;
+  text-decoration: none;
+}
+
+.archive-jump a:hover {
+  background: #42334f;
+}
+
+.archive-group {
+  padding-top: clamp(2rem, 5vw, 4rem);
+  scroll-margin-top: 1.5rem;
+}
+
+.archive-group h2 {
+  font-size: clamp(2rem, 4.25vw, 3.2rem);
+  margin-bottom: 1.25rem;
+}
+
+.archive-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18.5rem), 1fr));
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.archive-card {
+  border: 1px solid var(--line);
+  min-width: 0;
+}
+
+.archive-preview {
+  align-items: center;
+  aspect-ratio: 16 / 10;
+  background: #eee8ee;
+  display: flex;
+  justify-content: center;
+  padding: .72rem;
+}
+
+.archive-preview img {
+  height: 100%;
+  object-fit: contain;
+  width: 100%;
+}
+
+.archive-card .project-body {
+  padding: 1.05rem;
+}
+
+.archive-card h3 {
+  font-size: 1.35rem;
+}
+
+.archive-card p {
+  color: var(--muted);
+  font-size: .88rem;
+  margin-block: .45rem .7rem;
+}
+
+.archive-view,
+.archive-footer a {
+  color: var(--green);
+  font-size: .9rem;
+  font-weight: 650;
+}
+
+.archive-footer {
+  padding-block: 2.5rem;
+}
+
+.archive-card-link {
+  display: block;
+  height: 100%;
+  text-decoration: none;
+}
+
+.archive-card-link:hover .archive-view {
+  text-decoration: underline;
+}
