@@ -1,0 +1,28 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Network Atlas | Shrut Prajapati</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1140px;padding:4vw;background:#eff3f6;color:#142f43;font:15px/1.5 system-ui}header,nav,.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}header{background:#102e43;color:white;padding:30px;border-radius:20px}small{color:#68e3c8;letter-spacing:2px;font-weight:bold}h1{font:normal clamp(36px,5vw,62px) Georgia;margin:9px 0}nav{margin:20px 0;justify-content:start}select,button{padding:10px;border:1px solid #c6d4df;background:white;border-radius:9px;color:inherit;font:inherit}button{cursor:pointer}section{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}article{background:white;padding:20px;border-radius:16px;min-width:0}strong{display:block;font-size:32px;letter-spacing:-1px}h2{font-size:18px;margin:0 0 16px}.wide{grid-column:span 2}.full{grid-column:1/-1}.plot{display:flex;align-items:end;height:175px;gap:1%;border-bottom:1px solid #ddd}.plot div{background:#27759c;flex:1;border-radius:5px 5px 0 0;position:relative}.plot div:hover,.plot div:focus{background:#098774}.plot span{position:absolute;bottom:100%;width:100%;text-align:center;font-size:12px}.axis{display:flex;justify-content:space-between;color:#567}.row{margin-top:11px;overflow-wrap:anywhere}i{display:block;height:7px;border-radius:7px;background:#098774;margin-top:5px}p{color:#486075}a{color:#006c64}#note{background:#d5f3ea} @media(max-width:700px){section{grid-template-columns:1fr 1fr}article{padding:14px}.plot span{font-size:10px}strong{font-size:26px}}@media print{button{display:none}body{padding:0;print-color-adjust:exact}}
+</style>
+<header><div><small>SHRUT PRAJAPATI / NETWORK ANALYTICS</small><h1>Network Atlas</h1>Which employers and roles shape your network?</div><b>Synthetic demo</b></header>
+<nav><label>Connected in <select id=yr></select></label><label>Role <select id=role></select></label><button id=reset>Reset</button><button onclick="print()">Save PDF</button></nav>
+<section id=grid></section>
+<p>All records are simulated. Dates show when current connections were added. Employers reflect the snapshot. Role groups are simulated. Blank employers are excluded from company rankings. The final period may be incomplete.</p>
+<a href="../../">← Portfolio</a>
+<script>
+const data=(()=>{let seed=17;const rand=()=> (seed=seed*16807%2147483647)/2147483647;return Array.from({length:1240},()=>[2021+Math.floor(6*Math.sqrt(rand())),1+Math.floor(12*rand()),['Recruiting','Engineering','Analytics','Leadership','Operations','Analytics','Other'][Math.floor(rand()*7)],['Northline','Vale Labs','Arbor Health','Indigo Works','Arc Bank','Maple Tech','Quill Co','Rio Data','Summit Rail',''][Math.floor(10*rand()**1.4)]])})();
+const el=id=>document.getElementById(id),y=el('yr'),r=el('role'),g=el('grid');
+function options(s,i){s.add(new Option('All',''));for(let k of [...new Set(data.map(d=>d[i]))].sort())s.add(new Option(k,k));s.onchange=draw}
+options(y,0);options(r,2);el('reset').onclick=()=>{y.value=r.value='';draw()};
+function card(title,cls=''){let a=document.createElement('article');a.className=cls;let h=document.createElement('h2');h.textContent=title;a.append(h);g.append(a);return a}
+function rank(rows,i){let m=new Map;for(let d of rows)if(d[i])m.set(d[i],(m.get(d[i])||0)+1);return [...m].sort((a,b)=>b[1]-a[1])}
+function draw(){
+g.replaceChildren();let rows=data.filter(d=>(!y.value||d[0]==y.value)&&(!r.value||d[2]==r.value)),n=rows.length;
+if(!n){card('No matches. Try another year or role.','full');return}
+let firms=rank(rows,3),known=rows.filter(d=>d[3]).length,pct=x=>(100*x/n).toFixed(1)+'%';
+for(let [k,v] of [['Connections',n.toLocaleString()],['Companies',firms.length],['Recruiting roles',pct(rows.filter(d=>d[2]=='Recruiting').length)],['Company known',pct(known)]])card(k).appendChild(document.createElement('strong')).textContent=v;
+let bins=y.value?'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' '):[...new Set(data.map(d=>d[0]))].sort(),counts=bins.map((b,i)=>rows.filter(d=>y.value?d[1]==i+1:d[0]==b).length),max=Math.max(...counts),peak=bins[counts.indexOf(max)];
+let note=card('Peak additions · '+peak+' ('+max+')','full');note.id='note';note.append(firms.length?firms[0][0]+' leads with '+firms[0][1]+' connections, '+pct(firms[0][1])+' of this selection. '+(n-known)+' records lack an employer.':'No company information available.');
+let a=card('Connections added by '+(y.value?'month':'year'),'full'),plot=document.createElement('div'),axis=document.createElement('div');plot.className='plot';axis.className='axis';a.append(plot,axis);
+bins.forEach((b,i)=>{let bar=document.createElement('div');bar.style.height=counts[i]*84/max+'%';bar.tabIndex=0;bar.title=b+' · '+counts[i];bar.appendChild(document.createElement('span')).textContent=counts[i];plot.append(bar);axis.appendChild(document.createElement('span')).textContent=b});
+for(let [title,list] of [['Leading employers',firms],['Role mix',rank(rows,2)]]){let box=card(title,'wide');if(!list.length)box.append('No data');for(let [label,count] of list.slice(0,6)){let line=document.createElement('div');line.className='row';line.append(label);line.appendChild(document.createElement('b')).textContent=count;box.append(line);box.appendChild(document.createElement('i')).style.width=count*100/list[0][1]+'%'}}
+}draw()
+</script></html>
