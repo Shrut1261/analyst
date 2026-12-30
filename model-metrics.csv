@@ -1,6 +1,6 @@
 borough,model,ridge_mae,seasonal_mae
-"BRONX","Weekly seasonal baseline","183","171.07142857142858"
-"BROOKLYN","Ridge regression","259.7857142857143","287.92857142857144"
-"MANHATTAN","Ridge regression","231.89285714285714","295.9642857142857"
-"QUEENS","Weekly seasonal baseline","175.82142857142858","117.03571428571429"
-"STATEN ISLAND","Weekly seasonal baseline","52.714285714285715","49.67857142857143"
+"BRONX","Weekly seasonal baseline","181.60714285714286","173"
+"BROOKLYN","Ridge regression","257.7857142857143","296.17857142857144"
+"MANHATTAN","Ridge regression","218","296.9642857142857"
+"QUEENS","Weekly seasonal baseline","170.42857142857142","109.42857142857143"
+"STATEN ISLAND","Weekly seasonal baseline","50.214285714285715","49.25"
